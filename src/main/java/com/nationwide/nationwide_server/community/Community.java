@@ -38,4 +38,10 @@ public class Community {
     public String getTime(){
         return TimeUtil.TimeStampFormat(createdAt);
     }
+
+    public void update(CommunityRequestDTO.UpdateDTO updateDTO){
+        this.title = updateDTO.getTitle();
+        this.content = updateDTO.getContent();
+    }
+
 }

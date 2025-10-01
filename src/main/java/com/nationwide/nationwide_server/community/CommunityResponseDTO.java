@@ -13,7 +13,7 @@ public class CommunityResponseDTO {
         private Long id;
         private String title;
         private String content;
-        private MemberResponseDTO member;
+        private MemberResponseDTO.DetailDTO member;
         private List<String> imagePath; // 이미지 경로
         private String createdAt;
 
@@ -22,6 +22,7 @@ public class CommunityResponseDTO {
             this.title = community.getTitle();
             this.content = community.getContent();
             this.imagePath = image;
+            this.member = new MemberResponseDTO.DetailDTO(community.getMember());
             this.createdAt = community.getTime();
         }
     }
@@ -31,6 +32,7 @@ public class CommunityResponseDTO {
         private Long id;
         private String title;
         private String content;
+        private MemberResponseDTO.ListDTO member;
         private String thumbnail; // 이미지 경로
         private String createdAt;
 
@@ -38,6 +40,7 @@ public class CommunityResponseDTO {
             this.id = community.getId();
             this.title = community.getTitle();
             this.content = community.getContent();
+            this.member = new MemberResponseDTO.ListDTO(community.getMember());
             this.thumbnail = community.getImageThumbnailPath();
             this.createdAt = community.getTime();
         }

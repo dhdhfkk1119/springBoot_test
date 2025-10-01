@@ -70,10 +70,8 @@
   <div class="detail-container">
     <!-- 왼쪽: 이미지 슬라이드 -->
     <div class="image-slider">
-      <div th:each="img, iterStat : ${imageList}">
-        <img th:src="@{${img}}"
-             th:classappend="${iterStat.index == 0} ? 'active' : ''"
-             class="slider-img"/>
+      <div th:each="img, iterStat : ${community.imagePath}">
+        <img th:src="@{${img}}" th:classappend="${iterStat.index == 0} ? 'active' : ''" class="slider-img"/>
       </div>
 
       <div class="slider-controls">
@@ -84,15 +82,23 @@
 
     <!-- 오른쪽: 회원 정보 -->
     <div class="info-section">
-      <h2 th:text="${member.nickName} + '님의 정보'"></h2>
+      <h2 th:text="${community.member.nickName} + '님의 정보'"></h2>
       <ul class="info-list">
-        <li><strong>아이디:</strong> <span th:text="${member.username}"></span></li>
-        <li><strong>닉네임:</strong> <span th:text="${member.nickName}"></span></li>
-        <li><strong>나이:</strong> <span th:text="${member.age}"></span></li>
-        <li><strong>성별:</strong> <span th:text="${member.gender}"></span></li>
-        <li><strong>전화번호:</strong> <span th:text="${member.phoneNumber}"></span></li>
-        <li><strong>가입일:</strong> <span th:text="${member.createdAt}"></span></li>
+        <li><strong>아이디:</strong> <span th:text="${community.member.username}"></span></li>
+        <li><strong>닉네임:</strong> <span th:text="${community.member.nickName}"></span></li>
+        <li><strong>나이:</strong> <span th:text="${community.member.age}"></span></li>
+        <li><strong>성별:</strong> <span th:text="${community.member.gender}"></span></li>
+        <li><strong>전화번호:</strong> <span th:text="${community.member.phoneNumber}"></span></li>
+        <li><strong>가입일:</strong> <span th:text="${community.member.createdAt}"></span></li>
       </ul>
+      <div>
+        <div>
+          <button>삭제하기</button>
+        </div>
+        <div>
+          <button>수정하기</button>
+        </div>
+      </div>
     </div>
   </div>
 

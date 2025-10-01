@@ -10,4 +10,8 @@ public interface ImageRepository extends JpaRepository<Image,Long> {
 
     @Query("select i from Image i where i.community.id = :communityId")
     List<String> findByCommunityId(@Param("communityId") Long communityId);
+
+
+    @Query("select i from Image i where i.community.id = :communityId")
+    List<Image> findByCommunityListId(@Param("communityId") Long communityId);
 }

@@ -5,63 +5,201 @@
 <head>
     <meta charset="UTF-8">
     <title>게시물 목록</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <style>
+    /* 기본 스타일 재설정 */
+    body {
+        font-family: 'Noto Sans KR', sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+
+    /* 검색 폼 스타일 */
+    .search-form {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 10px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .search-form input[type="text"] {
+        padding: 8px 12px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        flex-grow: 1;
+        font-size: 16px;
+    }
+
+    .search-form button {
+        padding: 8px 15px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 700;
+        transition: background-color 0.3s;
+    }
+
+    .search-form button:hover {
+        background-color: #0056b3;
+    }
+
+    /* 게시물 목록 스타일 */
     .community-list {
         max-width: 800px;
         margin: 20px auto;
         padding: 0;
-        list-style: none;
+        list-style: none; /* ul 기본 스타일 제거 */
     }
 
     .community-item {
         display: flex;
-        align-items: flex-start; /* 이미지랑 텍스트 위 기준 정렬 */
-        gap: 15px;
-        padding: 10px 0;
-        border-bottom: 1px solid #ddd;
+        align-items: flex-start; /* 이미지와 텍스트 위 기준 정렬 */
+        gap: 20px;
+        padding: 15px;
+        margin-bottom: 10px;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        background-color: #fff;
+        transition: all 0.3s ease; /* 호버 효과를 위한 전환 */
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* 은은한 그림자 */
+    }
+
+    /* 마우스 호버 효과 */
+    .community-item:hover {
+        background-color: #f1f3f5; /* 마우스 오버 시 배경색 변경 */
+        transform: translateY(-2px); /* 살짝 위로 이동 */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* 그림자 더 뚜렷하게 */
+        cursor: pointer;
+    }
+
+    .community-item a {
+        text-decoration: none; /* 링크 밑줄 제거 */
+        color: inherit; /* 기본 글자색 상속 */
     }
 
     .community-item img {
-        width: 100px;
-        height: 100px;
-        object-fit: cover;   /* 이미지 비율 유지 + 자르기 */
-        border-radius: 5px;
-        border: 1px solid #ccc;
+        width: 120px; /* 이미지 크기 키움 */
+        height: 120px; /* 이미지 크기 키움 */
+        object-fit: cover; /* 이미지 비율 유지 + 자르기 */
+        border-radius: 6px;
+        flex-shrink: 0; /* 내용 영역의 크기에 따라 이미지가 줄어들지 않도록 */
+        border: 1px solid #dee2e6;
     }
 
     .community-content {
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
+        flex-grow: 1; /* 남은 공간을 채우도록 */
     }
 
     .community-title {
-        font-size: 18px;
-        font-weight: bold;
+        font-size: 20px;
+        font-weight: 700; /* 굵게 */
+        color: #212529; /* 진한 글자색 */
         margin-bottom: 5px;
+        white-space: nowrap; /* 제목이 한 줄로 유지되도록 */
+        overflow: hidden; /* 넘치는 부분 숨김 */
+        text-overflow: ellipsis; /* ...으로 표시 */
+        max-width: 100%;
     }
 
     .community-text {
         font-size: 14px;
-        color: #555;
+        color: #6c757d; /* 상세 정보 글자색 */
+        display: -webkit-box; /* 여러 줄 말줄임표 */
+        -webkit-line-clamp: 2; /* 2줄까지만 표시 */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        line-height: 1.5;
+        margin-bottom: 10px;
+    }
+
+    .community-detail {
+        font-size: 12px;
+        color: #adb5bd;
+        margin-top: auto; /* 하단에 붙도록 */
+    }
+
+    /* 페이지네이션 스타일 */
+    .pagination {
+        max-width: 800px;
+        margin: 30px auto;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .pagination a {
+        display: inline-block;
+        padding: 8px 12px;
+        margin: 0 4px;
+        text-decoration: none;
+        color: #007bff;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+    }
+
+    .pagination a:hover {
+        background-color: #e9ecef;
+        color: #0056b3;
+    }
+
+    .current-page {
+        font-weight: bold;
+        color: white !important; /* !important로 우선순위 높임 */
+        background-color: #007bff !important;
+        border-color: #007bff !important;
     }
 </style>
 <th:block layout:fragment="content">
     <body>
-    <div th:each="list : ${communityList}" style="display: flex; align-items: center; margin-bottom: 10px;">
-        <a th:href="@{/community/{id}(id=${list.id})}">
-        <div style="margin-right: 15px;">
-                <img th:if="${list.thumbnail}"
-                     th:src="@{${list.thumbnail}}"
-                     alt="썸네일"
-                     style="width:100px; height:100px; object-fit:cover; border-radius:5px;"/>
+    <form th:action="@{/}" method="get" class="search-form">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="검색어 입력">
+        <button type="submit">검색</button>
+    </form>
+
+    <ul class="community-list">
+        <li th:each="community : ${communityList}" class="community-item">
+            <a th:href="@{/community/{id}(id=${community.id})}">
+                <img th:if="${community.thumbnail != null}" th:src="@{${community.thumbnail}}" alt="썸네일"/>
+                <img th:if="${community.thumbnail == null}" th:src="@{/images/default-thumbnail.png}" alt="기본 썸네일"/>
+            </a>
+
+            <div class="community-content">
+                <a th:href="@{/community/{id}(id=${community.id})}" class="community-title">
+                    <h3 th:text="${community.title}">게시물 제목이 들어갈 영역</h3>
+                </a>
+
+                <p class="community-text" th:text="${community.content}">게시물의 간략한 내용 미리보기가 들어갈 영역입니다. 이 부분은 2줄까지만 표시되고 넘치면 말줄임표로 처리됩니다.</p>
+
+                <div class="community-detail">
+                    <span th:text="${community.member.nickName} ? '작성자: ' + ${community.member.nickName} : ''">작성자: 홍길동</span>
+                    <span th:if="${community.member.nickName} and ${community.createdAt}"> | </span>
+                    <span th:text="${community.createdAt} ? '날짜: ' + ${community.createdAt} : ''">날짜: 2023.10.27</span>
+                </div>
             </div>
-        </a>
-        <div>
-            <h3 th:text="${list.title}" style="margin:0;"></h3>
-            <p th:text="${list.content}" style="margin:0; color:#555;"></p>
-        </div>
+        </li>
+    </ul>
+
+    <div class="pagination">
+        <span th:if="${communityPage.hasPrevious()}">
+            <a th:href="@{/(page=${communityPage.number - 1}, keyword=${keyword})}">이전</a>
+        </span>
+        <span th:each="i : ${#numbers.sequence(0, communityPage.totalPages - 1)}">
+            <a th:href="@{/(page=${i}, keyword=${keyword})}"
+               th:classappend="${i == communityPage.number} ? 'current-page' : ''"
+               th:text="${i + 1}">1</a>
+        </span>
+        <span th:if="${communityPage.hasNext()}">
+            <a th:href="@{/(page=${communityPage.number + 1}, keyword=${keyword})}">다음</a>
+        </span>
     </div>
 
     </body>

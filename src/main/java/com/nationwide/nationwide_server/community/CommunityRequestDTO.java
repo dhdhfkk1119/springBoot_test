@@ -3,6 +3,8 @@ package com.nationwide.nationwide_server.community;
 import lombok.Data;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.List;
+
 public class CommunityRequestDTO {
 
     @Data
@@ -17,5 +19,14 @@ public class CommunityRequestDTO {
                     .content(content)
                     .build();
         }
+    }
+
+
+    @Data
+    public static class UpdateDTO{
+        private String title;
+        private String content;
+        private MultipartFile[] image;
+        private List<Long> keepImageIds;
     }
 }

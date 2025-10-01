@@ -3,11 +3,13 @@ package com.nationwide.nationwide_server.community;
 import com.nationwide.nationwide_server.core.session.SessionUser;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -18,9 +20,14 @@ public class CommunityController {
     private final CommunityService communityService;
 
     @GetMapping("/")
-    public String communityList(Model model){
-        List<CommunityResponseDTO.ListDTO> dtoList = communityService.getList();
-        model.addAttribute("communityList",dtoList);
+    public String communityList(Model model,
+                                @RequestParam(value = "keyword", required = false) String keyword,
+                                @RequestParam(value="page", defaultValue="0") int page){
+
+        Page<CommunityResponseDTO.ListDTO> dtoList = communityService.getList(keyword,page,5);
+        model.addAttribute("communityPage", dtoList);
+        model.addAttribute("communityList",dtoList.getContent());
+        model.addAttribute("keyword", keyword);
         return "index";
     }
 
@@ -48,5 +55,6 @@ public class CommunityController {
         communityService.save(saveDTO,sessionUser);
         return "redirect:/";
     }
+
 
 }
