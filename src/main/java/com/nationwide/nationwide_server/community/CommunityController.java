@@ -39,6 +39,14 @@ public class CommunityController {
         return "community/community-detail";
     }
 
+    @GetMapping("/community/{communityId}/update")
+    public String communityUpdateForm(Model model, HttpSession httpSession,@PathVariable("communityId") Long communityId){
+        SessionUser sessionUser = (SessionUser) httpSession.getAttribute("sessionUser");
+        CommunityResponseDTO.DetailDTO detailDTO = communityService.getDetail(sessionUser,communityId);
+        model.addAttribute("community",detailDTO);
+        return "community/community-update";
+    }
+
     @GetMapping("/community/write-form")
     public String communitySaveFrom(HttpSession httpSession,CommunityRequestDTO.SaveDTO saveDTO,Model model){
         SessionUser sessionUser = (SessionUser) httpSession.getAttribute("sessionUser");
@@ -56,5 +64,12 @@ public class CommunityController {
         return "redirect:/";
     }
 
+    @PostMapping("/community/update")
+    public String communityUpdate(Model model, CommunityRequestDTO.UpdateDTO updateDTO,
+                                  HttpSession httpSession,@PathVariable("communityId") Long communityId){
+        SessionUser sessionUser = (SessionUser) httpSession.getAttribute("sessionUser");
+        communityService.update(updateDTO,sessionUser,communityId);
+        return "redirect:/";
+    }
 
 }
