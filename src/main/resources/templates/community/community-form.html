@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<style>
+  body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+  }
+
+  .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 30px;
+  }
+
+  .left-panel {
+      flex: 1; /* 좌측 이미지 영역 비율 */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+  }
+
+  .left-panel img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+  }
+
+  .right-panel {
+      flex: 1; /* 우측 폼 영역 비율 */
+      display: flex;
+      flex-direction: column;
+  }
+
+  .right-panel input[type="text"],
+  .right-panel textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      resize: vertical;
+  }
+
+  .right-panel textarea {
+      height: 300px;
+  }
+
+  .right-panel button {
+      width: 150px;
+      padding: 10px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+  }
+
+  .right-panel button:hover {
+      background-color: #45a049;
+  }
+
+  #preview-container {
+    display: flex;
+    overflow-x: auto;   /* 가로 스크롤 */
+    gap: 10px;
+    height: 500px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    scroll-behavior: smooth; /* 부드러운 스크롤 */
+}
+#preview-container img {
+    height: 100%;
+    flex: 0 0 auto;
+}
+</style>
+<th:block layout:fragment="content">
+  <body>
+  <h2>게시물 작성</h2>
+  <form th:action="@{/community/write}" method="post" th:object="${saveDTO}" enctype="multipart/form-data">
+    <div class="container">
+      <!-- 좌측 이미지 업로드 -->
+      <div class="left-panel">
+        <div id="preview-container" style="display:flex; overflow-x:auto; gap:10px; max-width:100%; height:500px;">
+          <img id="preview" src="#" alt="미리보기 이미지" style="display:none;">
+        </div>
+        <input type="file" th:field="*{image}" accept="image/*" multiple onchange="previewImages(event)">
+      </div>
+
+      <!-- 우측 제목/내용 -->
+      <div class="right-panel">
+        <input type="text" th:field="*{title}" placeholder="제목을 입력하세요">
+        <textarea th:field="*{content}" placeholder="내용을 입력하세요"></textarea>
+        <button type="submit">등록</button>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    function previewImages(event) {
+        const container = document.getElementById('preview-container');
+        container.innerHTML = ""; // 이전 미리보기 초기화
+
+        const files = event.target.files;
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const img = document.createElement("img");
+                img.src = e.target.result;
+                img.style.height = "100%";
+                img.style.objectFit = "contain";
+                img.style.flex = "0 0 auto"; // 슬라이드 이미지 가로 고정
+                container.appendChild(img);
+            }
+
+            reader.readAsDataURL(file);
+        }
+    }
+  </script>
+  </body>
+</th:block>
+</html>

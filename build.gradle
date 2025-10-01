@@ -43,6 +43,10 @@ dependencies {
 
 	// 데이터 포맷용
 	implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.10'
+
+	// 레이아웃 적용하기
+	implementation 'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect'
+	
 }
 
 tasks.named('test') {

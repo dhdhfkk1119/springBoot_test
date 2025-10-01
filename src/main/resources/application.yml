@@ -1,0 +1,32 @@
+server:
+  servlet:
+    tomcat:
+      max-part-count: 20
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+    encoding:
+      charset: utf-8
+      force: true
+  port: 8080
+
+upload:
+  root-dir: ./uploads/
+  member-dir: member-images/
+  community-dir: community-images/
+
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/test_boot?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: root
+    password: asd1234
+
+  jpa:
+    defer-datasource-initialization: true
+    show-sql: true
+    hibernate:
+      ddl-auto : update
+      generate-ddl: true
+

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="header">
+    <head>
+        <meta charset="UTF-8">
+        <title>Title</title>
+    </head>
+    <style>
+        body,* {
+            margin:0;
+            padding:0;
+        }
+        .header {
+            width:1200px;
+            margin:0 auto;
+        }
+        .header-inner {
+           width: 100%;            /* 부모 .header 안에서 전체 */
+           max-width: 1200px;      /* 필요하면 제한 */
+           display:flex;
+           justify-content:space-between;
+           align-items:center;
+        }
+        .header-left {
+            flex: 0 0 auto;
+        }
+        .header-right {
+            display: flex;              /* 오른쪽 메뉴 항목들을 가로로 */
+        gap: 15px;                  /* 메뉴 항목 사이 간격 */
+        align-items: center;        /* 세로 가운데 정렬 */
+        }
+
+    </style>
+    <div class="header">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="/">
+                    <h3>Test</h3>
+                </a>
+            </div>
+            <div class="header-right">
+                <th:block th:if="${sessionUser == null}">
+                    <a href="/member/login-form">로그인</a>
+                    <a href="/member/save-form">회원가입</a>
+                </th:block>
+
+                <th:block th:if="${sessionUser != null}">
+                    <span th:text="${sessionUser.nickName} + '님'"></span>
+                    <a href="/member/logout">로그아웃</a>
+                    <a href="/community/write-form">게시물작성</a>
+                </th:block>
+            </div>
+        </div>
+    </div>
+</th:block>
+</html>

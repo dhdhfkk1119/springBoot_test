@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<th:block layout:fragment="content">
+  <style>
+    .detail-container {
+        display: flex;
+        gap: 30px;
+        margin: 20px;
+    }
+
+    /* 왼쪽 - 이미지 슬라이드 영역 */
+    .image-slider {
+        flex: 1;
+        max-width: 400px;
+        position: relative;
+    }
+
+    .slider-img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 8px;
+        display: none;
+    }
+
+    .slider-img.active {
+        display: block;
+    }
+
+    .slider-controls {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+    }
+
+    .slider-btn {
+        background: rgba(0,0,0,0.5);
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+
+    /* 오른쪽 - 정보 영역 */
+    .info-section {
+        flex: 1;
+    }
+
+    .info-section h2 {
+        margin-top: 0;
+    }
+
+    .info-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .info-list li {
+        margin: 10px 0;
+        font-size: 16px;
+    }
+  </style>
+
+  <div class="detail-container">
+    <!-- 왼쪽: 이미지 슬라이드 -->
+    <div class="image-slider">
+      <div th:each="img, iterStat : ${imageList}">
+        <img th:src="@{${img}}"
+             th:classappend="${iterStat.index == 0} ? 'active' : ''"
+             class="slider-img"/>
+      </div>
+
+      <div class="slider-controls">
+        <button class="slider-btn" onclick="prevSlide()">&#10094;</button>
+        <button class="slider-btn" onclick="nextSlide()">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 회원 정보 -->
+    <div class="info-section">
+      <h2 th:text="${member.nickName} + '님의 정보'"></h2>
+      <ul class="info-list">
+        <li><strong>아이디:</strong> <span th:text="${member.username}"></span></li>
+        <li><strong>닉네임:</strong> <span th:text="${member.nickName}"></span></li>
+        <li><strong>나이:</strong> <span th:text="${member.age}"></span></li>
+        <li><strong>성별:</strong> <span th:text="${member.gender}"></span></li>
+        <li><strong>전화번호:</strong> <span th:text="${member.phoneNumber}"></span></li>
+        <li><strong>가입일:</strong> <span th:text="${member.createdAt}"></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        let slides = document.querySelectorAll(".slider-img");
+        if (slides.length === 0) return;
+
+        slides.forEach(slide => slide.classList.remove("active"));
+        slides[index].classList.add("active");
+    }
+
+    function prevSlide() {
+        let slides = document.querySelectorAll(".slider-img");
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    function nextSlide() {
+        let slides = document.querySelectorAll(".slider-img");
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+  </script>
+</th:block>
+</html>
